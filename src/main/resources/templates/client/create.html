@@ -1,0 +1,35 @@
+<html lang="en" xmlns:th="http://www.w3.org/1999/xhtml">
+<head th:replace="layout/base::head">
+  <meta charset="UTF-8">
+  <title th:replace="layout/base :: title">create client</title>
+</head>
+
+
+<div th:replace="layout/base::menu"></div>
+
+<div class="main-container" th:fragment="content">
+  <div class="col col-10 offset-1">
+    <h1>Create client</h1>
+
+    <form method="POST" th:action="@{/clients}" th:object="${client}">
+
+      <div class="mb-3">
+        <label for="fullname" class="form-label">Fullname</label>
+        <input th:field="*{fullname}" type="text"  class="form-control" id="fullname">
+        <span class="error text-danger" th:if="${#fields.hasErrors('fullname')}" th:errors="*{fullname}">Invalid name</span>
+      </div>
+
+      <div class="mb-3">
+        <label for="idcard" class="form-label">ID card</label>
+        <input th:field="*{idcard}" type="text"  class="form-control" id="idcard">
+        <span class="error text-danger" th:if="${#fields.hasErrors('idcard')}" th:errors="*{idcard}">Invalid ID card</span>
+      </div>
+
+      <button type="submit" class="btn btn-primary">Save</button>
+
+    </form>
+
+  </div>
+</div>
+
+</html>

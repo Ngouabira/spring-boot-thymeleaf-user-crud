@@ -1,0 +1,44 @@
+<html lang="en" xmlns:th="http://www.w3.org/1999/xhtml">
+<head th:replace="layout/base::head">
+  <meta charset="UTF-8">
+  <title th:replace="layout/base :: title">Clients</title>
+</head>
+
+
+<div th:replace="layout/base::menu"></div>
+
+<div class="main-container" th:fragment="content">
+  <div class="col col-10 offset-1">
+    <h1>Clients list</h1>
+    <a href="/clients/form" class="btn btn-primary">New client</a>
+
+    <div th:if="${message}" class="alert alert-success alert-dismissible fade show" role="alert">
+      <p th:text="${message}"></p>
+      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close">
+        <span aria-hidden="true">&times;</span>
+      </button>
+    </div>
+
+<table class="table table-stripped">
+  <thead>
+  <th>ID</th>
+  <th>Fullname</th>
+  <th>ID CARD</th>
+  <th>Actions</th>
+  </thead>
+  <tbody>
+  <tr th:each="client : ${clients}" >
+    <td th:text="${client.id}"></td>
+    <td th:text="${client.fullname}"></td>
+    <td th:text="${client.idcard}"></td>
+    <td>
+      <a class="btn btn-success" th:href="@{/clients/edit/{id}(id=${client.id})}"  >Edit</a>
+      <a class="btn btn-danger"  th:href="@{/clients/delete/{id}(id=${client.id})}"  >Delete</a>
+    </td>
+  </tr>
+  </tbody>
+</table>
+</div>
+</div>
+
+</html>
